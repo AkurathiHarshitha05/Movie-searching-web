@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090d18">
-<meta name="description" content="Discover popular movies and search for your next favourite film.">
-<title>ReelFind — Movie Discovery</title>
+<meta name="description" content="Search and discover movies using TMDB.">
+<title>Movie Search Website</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -13,22 +13,22 @@
 </head>
 <body>
 <header class="site-header">
-<a class="brand" href="./" aria-label="ReelFind home"><span class="brand-mark">R</span><span>reel<span class="brand-accent">find</span></span></a>
-<span class="header-note">YOUR NEXT MOVIE NIGHT STARTS HERE</span>
+<a class="brand" href="./">Movie Search</a>
+<span class="header-note">DISCOVER MOVIES YOU LOVE</span>
 </header>
 <section class="hero">
-<p class="eyebrow">THE WORLD OF MOVIES, IN ONE PLACE</p>
-<h1>Find your next <span>favourite.</span></h1>
-<p class="hero-copy">Explore popular movies, discover hidden gems, and find something worth watching.</p>
+<p class="eyebrow">MOVIE DISCOVERY</p>
+<h1>Find your next <span>favourite movie.</span></h1>
+<p class="hero-copy">Search for movies, explore popular titles, and find something new to watch.</p>
 <form id="form" class="search-form" role="search">
 <span class="search-icon" aria-hidden="true">⌕</span>
 <input type="search" id="search" class="search" placeholder="Search movies by title..." aria-label="Search movies by title" autocomplete="off">
 <button type="submit">Search</button>
 </form>
-<p class="search-hint">Try a title like <span>Interstellar</span>, <span>Inception</span> or <span>Avatar</span></p>
+<p class="search-hint">Try <span>Interstellar</span>, <span>Inception</span> or <span>Avatar</span></p>
 </section>
 <main class="content">
-<div class="section-heading"><div><p class="eyebrow">HANDPICKED FOR YOU</p><h2>Popular right now</h2></div><span class="section-tag">DISCOVER</span></div>
+<div class="section-heading"><div><p class="eyebrow">EXPLORE</p><h2>Popular Movies</h2></div><span class="section-tag">NOW SHOWING</span></div>
 <div id="main" class="movie-grid" aria-live="polite"></div>
 </main>
 <footer class="site-footer"><span>Made for movie lovers.</span><span>Movie data powered by <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">TMDB</a></span></footer>
