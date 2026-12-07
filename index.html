@@ -9,13 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
-<header class="site-header">
-<a class="brand" href="./">Movie Search</a>
-<span class="header-note">DISCOVER MOVIES YOU LOVE</span>
-</header>
+<header class="site-header"><a class="brand" href="./">Movie Search</a><span class="header-note">DISCOVER MOVIES YOU LOVE</span></header>
 <section class="hero">
 <p class="eyebrow">MOVIE DISCOVERY</p>
 <h1>Find your next <span>favourite movie.</span></h1>
@@ -23,15 +20,10 @@
 <form id="form" class="search-form" role="search">
 <span class="search-icon" aria-hidden="true">⌕</span>
 <input type="search" id="search" class="search" placeholder="Search movies by title..." aria-label="Search movies by title" autocomplete="off">
-<button type="submit">Search</button>
-</form>
+<button type="submit">Search</button></form>
 <p class="search-hint">Try <span>Interstellar</span>, <span>Inception</span> or <span>Avatar</span></p>
 </section>
-<main class="content">
-<div class="section-heading"><div><p class="eyebrow">EXPLORE</p><h2>Popular Movies</h2></div><span class="section-tag">NOW SHOWING</span></div>
-<div id="main" class="movie-grid" aria-live="polite"></div>
-</main>
+<main class="content"><div class="section-heading"><div><p class="eyebrow">EXPLORE</p><h2 id="section-title">Popular Movies</h2></div><span class="section-tag">NOW SHOWING</span></div><div id="main" class="movie-grid" aria-live="polite"></div></main>
 <footer class="site-footer"><span>Made for movie lovers.</span><span>Movie data powered by <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">TMDB</a></span></footer>
-<script src="script.js"></script>
-</body>
-</html>
+<script src="script.js?v=4"></script>
+</body></html>
