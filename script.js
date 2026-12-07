@@ -9,34 +9,48 @@ const main = document.getElementById('main');
 const form = document.getElementById('form');
 const search = document.getElementById('search');
 const sectionTitle = document.getElementById('section-title');
+const loadMoreButton = document.getElementById('load-more');
 
-getMovies(API_URL);
+let currentPage = 1;
+let totalPages = 1;
+let currentSearch = '';
 
-async function getMovies(url) {
-    main.innerHTML = '<p class="status-message">Loading movies...</p>';
+getMovies(API_URL, false);
+
+async function getMovies(url, append = false) {
+    loadMoreButton.disabled = true;
+    loadMoreButton.textContent = 'Loading...';
+    if (!append) main.innerHTML = '<p class="status-message">Loading movies...</p>';
+
     try {
         const response = await fetch(url);
         const data = await response.json();
-        if (!response.ok) {
-            throw new Error(data.status_message || 'Unable to load movies.');
-        }
+        if (!response.ok) throw new Error(data.status_message || 'Unable to load movies.');
         if (!Array.isArray(data.results)) throw new Error('No movie list was returned.');
-        showMovies(data.results);
+
+        totalPages = Math.min(data.total_pages || 1, 500);
+        currentPage = data.page || currentPage;
+        showMovies(data.results, append);
+        loadMoreButton.style.display = currentPage < totalPages ? 'inline-block' : 'none';
     } catch (error) {
         console.error('Movie loading failed:', error);
-        main.innerHTML = '';
+        if (!append) main.innerHTML = '';
         const message = document.createElement('p');
         message.className = 'status-message';
         message.textContent = error.message.includes('Failed to fetch')
             ? 'Could not connect to TMDB. Please check your internet connection.'
             : error.message;
         main.appendChild(message);
+        loadMoreButton.style.display = 'none';
+    } finally {
+        loadMoreButton.disabled = false;
+        loadMoreButton.textContent = 'Load More';
     }
 }
 
-function showMovies(movies) {
-    main.innerHTML = '';
-    if (!movies.length) {
+function showMovies(movies, append = false) {
+    if (!append) main.innerHTML = '';
+    if (!movies.length && !append) {
         main.innerHTML = '<p class="status-message">No movies found. Try another title.</p>';
         return;
     }
@@ -56,18 +70,17 @@ function showMovies(movies) {
             poster.addEventListener('error', () => {
                 const fallback = document.createElement('div');
                 fallback.className = 'poster-placeholder';
-                fallback.innerHTML = '<span>🎬</span><small>Poster unavailable</small>';
+                fallback.textContent = 'Poster unavailable';
                 poster.replaceWith(fallback);
             }, { once: true });
         } else {
             poster.className = 'poster-placeholder';
-            poster.innerHTML = '<span>🎬</span><small>Poster unavailable</small>';
+            poster.textContent = 'Poster unavailable';
         }
 
         const info = document.createElement('div');
         info.className = 'movie-info';
         const details = document.createElement('div');
-        details.className = 'movie-title-group';
         const heading = document.createElement('h3');
         heading.textContent = title;
         const date = document.createElement('p');
@@ -78,7 +91,6 @@ function showMovies(movies) {
         const score = document.createElement('span');
         score.className = getColor(movie.vote_average);
         score.textContent = '★ ' + rating;
-        score.setAttribute('aria-label', 'Rating ' + rating + ' out of 10');
         info.append(details, score);
 
         const overview = document.createElement('div');
@@ -103,9 +115,20 @@ function getColor(vote) {
 
 form.addEventListener('submit', event => {
     event.preventDefault();
-    const term = search.value.trim();
-    if (sectionTitle) sectionTitle.textContent = term ? 'Search Results' : 'Popular Movies';
-    getMovies(term
-        ? SEARCH_URL + '&query=' + encodeURIComponent(term)
-        : API_URL);
+    currentSearch = search.value.trim();
+    currentPage = 1;
+    sectionTitle.textContent = currentSearch ? 'Search Results' : 'Popular Movies';
+    const url = currentSearch
+        ? SEARCH_URL + '&query=' + encodeURIComponent(currentSearch) + '&page=1'
+        : API_URL + '&page=1';
+    getMovies(url, false);
+});
+
+loadMoreButton.addEventListener('click', () => {
+    if (currentPage >= totalPages) return;
+    const nextPage = currentPage + 1;
+    const url = currentSearch
+        ? SEARCH_URL + '&query=' + encodeURIComponent(currentSearch) + '&page=' + nextPage
+        : API_URL + '&page=' + nextPage;
+    getMovies(url, true);
 });
