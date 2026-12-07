@@ -25,6 +25,10 @@ body{margin:0;background:#080808;color:#f5f5f5;font-family:Arial,sans-serif}
 .overview-label{color:#aaa;font-size:11px;font-weight:bold;letter-spacing:1px;margin:0 0 5px}
 .movie:hover .overview{display:block}
 .status-message{grid-column:1/-1;text-align:center;color:#bbb;padding:25px}
+.load-more-wrap{text-align:center;padding:30px 0 5px}
+#load-more{padding:11px 25px;border:1px solid #555;border-radius:5px;background:#eee;color:#111;font-size:14px;cursor:pointer}
+#load-more:hover{background:#ccc}
+#load-more:disabled{opacity:.6;cursor:wait}
 .site-footer{text-align:center;padding:20px;border-top:1px solid #252525;color:#999;font-size:13px}
 .site-footer a{color:#ddd}
 @media(max-width:600px){.hero{padding:38px 16px 28px}.hero h1{font-size:27px}.content{padding-left:16px;padding-right:16px}.movie-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 12px}.search-form button{padding:0 15px}.site-header{padding:18px 16px}}
